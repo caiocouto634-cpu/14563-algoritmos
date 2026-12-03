@@ -8,11 +8,22 @@ def cadastrar():
     print("iniciando cadastro......")
     aluno=input("digite o nome do aluno: ")
     alunos.append(aluno.upper())
+    print("\n ")
 
 def listar():
     for i in range(len(alunos)):
-        print(f"{i+1} - {alunos[i]}")
+        print(f"\n{i+1} - {alunos[i]}")
         print("\n ")
+
+def ordenar():
+    if len(alunos)==0:
+        print("nenhum aluno cadastrado")
+        return
+    else:
+        alunosOrder=alunos.copy()
+        alunosOrder.sort()
+        for i in range(len(alunosOrder)):
+            print(f"{i+1} - {alunosOrder[i]}")
 
 def editar():
     if len(alunos)==0:
@@ -26,6 +37,20 @@ def editar():
         if confirmação==1:
             aluno=input("digite o nome do aluno: ")
             alunos[indice-1]=aluno.upper()
+            print("\n ")
+            
+def deletar():
+    if len(alunos)==0:
+        print("nenhum aluno cadastrado")
+        return
+    else:
+        listar()
+        indice=int(input("digite o num. do aluno:  "))
+        print(f"sua escolha foi: {alunos[indice-1]}")
+        confirmação=int(input("deseja realmente apagar o cadastro do aluno?  \n1-sim  \n2-não  \nescolha: "))
+        if confirmação==1:
+            alunos.remove(alunos[indice-1])
+            print("\n ")
 
 while (True):
     print("--__MENU__--")
@@ -53,9 +78,18 @@ while (True):
             editar()
         case 3:
             print("deletar cadastro")
+            deletar()
         case 4:
             print("listar cadastro")
-            listar()
+            opLista=int(input("\n1 para listar  \n2 listar crecente \ndigite aqui:"))
+            print("\n")
+            if opLista==1:
+               listar()
+            elif opLista==2:
+                ordenar()
+                print("\n")
+            else:
+                print("opcção invalida...")
 
     if op!=9:
         continue
