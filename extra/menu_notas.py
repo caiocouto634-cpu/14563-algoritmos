@@ -6,7 +6,13 @@ alunos=[]
 
 def cadastrar():
     print("iniciando cadastro......")
-    aluno=input("digite o nome do aluno: ")
+    while (True):
+        try:
+         aluno=input("digite o nome do aluno: ")
+         break
+        except ValueError:
+         print("erro: opção invalida, tente novamente") 
+         continue
     alunos.append(aluno.upper())
     print("\n ")
 
@@ -31,13 +37,19 @@ def editar():
         return
     else:
         listar()
-        indice=int(input("digite o num. do aluno:  "))
-        print(f"sua escolha foi: {alunos[indice-1]}")
-        confirmação=int(input("deseja realmente atualizar o nome do aluno?  \n1-sim  \n2-não  \nescolha: "))
-        if confirmação==1:
-            aluno=input("digite o nome do aluno: ")
-            alunos[indice-1]=aluno.upper()
-            print("\n ")
+    while (True):
+        try:
+         indice=int(input("digite o num. do aluno:  "))
+         break
+        except ValueError:
+         print("erro: opção invalida, tente novamente") 
+        continue
+    print(f"sua escolha foi: {alunos[indice-1]}")
+    confirmação=int(input("deseja realmente atualizar o nome do aluno?  \n1-sim  \n2-não  \nescolha: "))
+    if confirmação==1:
+        aluno=input("digite o nome do aluno: ")
+        alunos[indice-1]=aluno.upper()
+        print("\n ")
             
 def deletar():
     if len(alunos)==0:
@@ -45,12 +57,18 @@ def deletar():
         return
     else:
         listar()
-        indice=int(input("digite o num. do aluno:  "))
-        print(f"sua escolha foi: {alunos[indice-1]}")
-        confirmação=int(input("deseja realmente apagar o cadastro do aluno?  \n1-sim  \n2-não  \nescolha: "))
-        if confirmação==1:
-            alunos.remove(alunos[indice-1])
-            print("\n ")
+    while (True):
+        try:
+            indice=int(input("digite o num. do aluno:  "))
+            break
+        except ValueError:
+            print("erro: opção invalida, tente novamente") 
+            continue
+    print(f"sua escolha foi: {alunos[indice-1]}")
+    confirmação=int(input("deseja realmente apagar o cadastro do aluno?  \n1-sim  \n2-não  \nescolha: "))
+    if confirmação==1:
+        alunos.remove(alunos[indice-1])
+        print("\n ")
 
 while (True):
     print("--__MENU__--")
